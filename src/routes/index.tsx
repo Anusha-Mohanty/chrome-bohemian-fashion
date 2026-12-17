@@ -4,11 +4,13 @@ import type { CSSProperties } from "react";
 
 import chromeInterior from "@/assets/chrome-interior.jpg";
 import customsDetail from "@/assets/customs-detail.jpg";
+import heroLoop from "@/assets/hero-loop.mp4";
 import heroStore from "@/assets/hero-store.jpg";
 import look01 from "@/assets/look-01.jpg";
 import look02 from "@/assets/look-02.jpg";
 import look03 from "@/assets/look-03.jpg";
 import look04 from "@/assets/look-04.jpg";
+import { HeroTitle3D } from "@/components/site/HeroTitle3D";
 import { Reveal } from "@/components/site/Reveal";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
 
@@ -87,15 +89,36 @@ function Hero() {
   const ref = useScrollProgress<HTMLElement>("exit");
   return (
     <section id="top" ref={ref} className="relative h-[100svh] min-h-[36rem] overflow-hidden">
-      <img
-        src={heroStore}
-        alt="Two models in layered black streetwear inside the chrome-walled Bohemians store"
-        fetchPriority="high"
-        className="absolute inset-0 size-full object-cover will-change-transform"
+      <div
+        className="absolute inset-0 will-change-transform"
         style={{ transform: "scale(calc(1.05 + var(--p, 0) * 0.25))", opacity: "calc(1 - var(--p, 0) * 0.6)" }}
-      />
-      <div className="absolute inset-0 bg-linear-to-b from-background/50 via-transparent to-background" />
+      >
+        <img
+          src={heroStore}
+          alt="Two models in layered black streetwear inside the chrome-walled Bohemians store"
+          fetchPriority="high"
+          width={1792}
+          height={1008}
+          className="absolute inset-0 size-full object-cover"
+        />
+        <video
+          src={heroLoop}
+          poster={heroStore}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          className="absolute inset-0 size-full object-cover motion-reduce:hidden"
+        />
+      </div>
+      <div className="absolute inset-0 bg-background/45" />
+      <div className="absolute inset-0 bg-linear-to-b from-background/40 via-transparent to-background" />
       <div className="scanlines absolute inset-0" aria-hidden="true" />
+
+      <div className="absolute inset-0 flex items-center justify-center">
+        <HeroTitle3D text="Bohemians" />
+      </div>
 
       <div className="absolute top-24 left-4 font-mono text-[10px] tracking-[0.3em] text-chrome uppercase sm:left-8">
         <p>12.97°N 77.64°E</p>
@@ -114,13 +137,10 @@ function Hero() {
         className="absolute inset-x-0 bottom-0 px-4 pb-20 sm:px-8 sm:pb-10"
         style={{ transform: "translateY(calc(var(--p, 0) * -120px))" }}
       >
-        <p className="mb-2 font-mono text-[11px] tracking-[0.3em] text-foreground uppercase">
+        <p className="font-mono text-[11px] tracking-[0.3em] text-foreground uppercase">
           Grunge <span className="text-volt">×</span> Korean futurism <span className="text-volt">×</span> customs
         </p>
-        <h1 className="text-chrome font-display text-[22vw] leading-[0.82] tracking-tight uppercase sm:text-[17.5vw]">
-          Bohemians
-        </h1>
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           <a
             href="#looks"
             className="chrome-surface inline-flex items-center gap-2 px-5 py-3 font-mono text-xs font-bold tracking-[0.2em] uppercase transition-transform hover:-translate-y-0.5"
