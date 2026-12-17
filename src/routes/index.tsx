@@ -184,7 +184,7 @@ function Manifesto() {
   return (
     <section ref={ref} className="mx-auto max-w-6xl px-4 py-32 sm:px-8 sm:py-48">
       <p className="mb-8 font-mono text-[11px] tracking-[0.3em] text-volt uppercase">/ 001 — what this is</p>
-      <p className="font-display text-4xl leading-[1.05] uppercase sm:text-6xl lg:text-7xl">
+      <p className="text-chrome font-display text-4xl leading-[1.05] uppercase sm:text-6xl lg:text-7xl">
         {MANIFESTO.map((word, i) => (
           <span
             key={i}
@@ -208,8 +208,8 @@ function Lookbook() {
     <section id="looks" ref={ref} className="relative h-[380vh]">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
         <div className="flex items-end justify-between px-4 pb-5 sm:px-8">
-          <h2 className="font-display text-5xl leading-none uppercase sm:text-7xl">
-            <span className="text-chrome">Look</span>book
+          <h2 className="text-chrome font-display text-5xl leading-none uppercase sm:text-7xl">
+            Lookbook
           </h2>
           <p className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
             / 002 — keep scrolling →
@@ -237,7 +237,7 @@ function Lookbook() {
                 LOOK {look.no}
               </span>
               <figcaption className="absolute inset-x-0 bottom-0 p-4">
-                <p className="font-display text-3xl leading-none uppercase sm:text-4xl">{look.name}</p>
+                <p className="text-chrome font-display text-3xl leading-none uppercase sm:text-4xl">{look.name}</p>
                 <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
                   {look.note}
                 </p>
@@ -246,8 +246,8 @@ function Lookbook() {
           ))}
 
           <div className="flex h-[62svh] w-[74vw] shrink-0 flex-col justify-center gap-4 sm:w-[38vw] lg:w-[29vw]">
-            <p className="font-display text-5xl leading-[0.9] uppercase sm:text-6xl">
-              The rest is <span className="text-chrome">on the rail.</span>
+            <p className="text-chrome font-display text-5xl leading-[0.9] uppercase sm:text-6xl">
+              The rest is on the rail.
             </p>
             <a
               href="#store"
@@ -294,8 +294,8 @@ function Customs() {
         <div>
           <Reveal>
             <p className="mb-5 font-mono text-[11px] tracking-[0.3em] text-volt uppercase">/ 003 — one of one</p>
-            <h2 className="font-display text-6xl leading-[0.98] uppercase sm:text-8xl">
-              Custom <span className="text-chrome">collections</span>
+            <h2 className="text-chrome font-display text-6xl leading-[0.98] uppercase sm:text-7xl md:text-6xl lg:text-8xl">
+              Custom collections
             </h2>
           </Reveal>
           <Reveal delay={120}>
@@ -343,8 +343,8 @@ function Store() {
         <div className="absolute inset-0 bg-linear-to-t from-background/90 via-background/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-10">
           <p className="mb-3 font-mono text-[11px] tracking-[0.3em] text-volt uppercase">/ 004 — the chrome room</p>
-          <h2 className="font-display text-6xl leading-[0.85] uppercase sm:text-9xl">
-            Pull <span className="text-chrome">up.</span>
+          <h2 className="text-chrome font-display text-6xl leading-[0.85] uppercase sm:text-9xl">
+            Pull up.
           </h2>
         </div>
       </div>
