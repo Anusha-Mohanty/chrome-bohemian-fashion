@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Scroll animations write a `--p` CSS variable via `useScrollProgress` (src/hooks) and animate in CSS; no animation library. Why: keeps scrolling smooth without React re-renders.
+- The music player lives in `__root.tsx` so playback survives page changes; tracks are static files in `public/audio`.
