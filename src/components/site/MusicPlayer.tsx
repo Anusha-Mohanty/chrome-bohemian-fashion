@@ -4,8 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const TRACKS = [
+  { title: "WESTSIDE '96", src: "/audio/westside-96.mp3" },
+  { title: "RAGE BELLS", src: "/audio/rage-bells.mp3" },
   { title: "CHROME DRIP", src: "/audio/chrome-drip.mp3" },
-  { title: "SEOUL STATIC", src: "/audio/seoul-static.mp3" },
+  { title: "NEON STATIC", src: "/audio/neon-static.mp3" },
   { title: "AFTER HOURS, 12TH MAIN", src: "/audio/after-hours-12th-main.mp3" },
 ] as const;
 

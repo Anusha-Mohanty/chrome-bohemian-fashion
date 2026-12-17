@@ -6,7 +6,7 @@ const DEPTH_LAYERS = 9;
  * Giant extruded chrome word. Tilts with the pointer (--mx / --my) and
  * tips backwards as the hero scrolls away (--p from the parent section).
  */
-export function HeroTitle3D({ text }: { text: string }) {
+export function HeroTitle3D({ text, label }: { text: string; label: string }) {
   const ref = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export function HeroTitle3D({ text }: { text: string }) {
   }, []);
 
   return (
-    <h1 ref={ref} aria-label={text} className="title-3d font-display uppercase">
+    <h1 ref={ref} aria-label={label} className="title-3d font-display uppercase">
       <span className="title-3d-tilt" aria-hidden="true">
         <span className="title-3d-sway">
           {Array.from(text).map((char, i) => (

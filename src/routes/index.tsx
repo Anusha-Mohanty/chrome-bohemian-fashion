@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import chromeInterior from "@/assets/chrome-interior.jpg";
 import customsDetail from "@/assets/customs-detail.jpg";
-import heroLoop from "@/assets/hero-loop.mp4";
+import heroLoop from "@/assets/store-walkthrough-loop.mp4.asset.json";
 import heroStore from "@/assets/hero-store.jpg";
 import look01 from "@/assets/look-01.jpg";
 import look02 from "@/assets/look-02.jpg";
@@ -15,17 +15,17 @@ import { Reveal } from "@/components/site/Reveal";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
 
 const DESCRIPTION =
-  "Grunge, Korean-futurist streetwear and custom collections in a chrome-clad store in Indiranagar, Bengaluru. Scroll the looks, then come see them in person.";
+  "Grunge, futurist streetwear and custom collections in a chrome-clad store in Indiranagar, Bengaluru. Scroll the looks, then come see them in person.";
 
 const DIRECTIONS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Bohemians+Indiranagar+Bengaluru";
+  "https://www.google.com/maps/search/?api=1&query=Bohemian+Clothings+Indiranagar+Bengaluru";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Bohemians — Grunge Korean Futurism in Indiranagar, Bengaluru" },
+      { title: "Bohemian Clothings — Grunge Futurist Streetwear, Indiranagar Bengaluru" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Bohemians — Grunge Korean Futurism, Indiranagar BLR" },
+      { property: "og:title", content: "Bohemian Clothings — Grunge Futurist Streetwear, Indiranagar BLR" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -35,18 +35,18 @@ export const Route = createFileRoute("/")({
 });
 
 const LOOKS = [
-  { src: look01, no: "01", name: "SHRED KNIT", kr: "찢어진", note: "Washed black / waxed denim", alt: "Model in a shredded black knit, chunky silver chain and baggy waxed denim" },
-  { src: look02, no: "02", name: "MIRROR BOMBER", kr: "거울", note: "Big shoulders / silver mesh", alt: "Model in an oversized black bomber, silver mesh top and platform boots by a chrome wall" },
-  { src: look03, no: "03", name: "NIGHT TRENCH", kr: "밤", note: "Tech trench / hardware", alt: "Model in a floor-length black technical trench with silver buckles" },
-  { src: look04, no: "04", name: "STUD VEST", kr: "스터드", note: "Hand-studded leather / parachute pants", alt: "Model in a studded custom leather vest and parachute trousers on a steel bench" },
+  { src: look01, no: "01", name: "SHRED KNIT", note: "Washed black / waxed denim", alt: "Model in a shredded black knit, chunky silver chain and baggy waxed denim" },
+  { src: look02, no: "02", name: "MIRROR BOMBER", note: "Big shoulders / silver mesh", alt: "Model in an oversized black bomber, silver mesh top and platform boots by a chrome wall" },
+  { src: look03, no: "03", name: "NIGHT TRENCH", note: "Tech trench / hardware", alt: "Model in a floor-length black technical trench with silver buckles" },
+  { src: look04, no: "04", name: "STUD VEST", note: "Hand-studded leather / parachute pants", alt: "Model in a studded custom leather vest and parachute trousers on a steel bench" },
 ] as const;
 
 const MANIFESTO =
-  "Not a mall. Not a mood board. A chrome room in Indiranagar where grunge meets Seoul after dark — shredded, stacked, oversized, and loud on purpose.".split(
+  "Not a mall. Not a mood board. A chrome room in Indiranagar where grunge meets the future after dark — shredded, stacked, oversized, and loud on purpose.".split(
     " ",
   );
 
-const TICKER = ["GRUNGE", "서울 FUTURE", "CHROME EVERYTHING", "CUSTOMS", "INDIRANAGAR BLR", "미래"];
+const TICKER = ["GRUNGE", "FUTURE WEAR", "CHROME EVERYTHING", "CUSTOMS", "INDIRANAGAR BLR", "OG RAP ONLY"];
 
 function Index() {
   return (
@@ -68,7 +68,7 @@ function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-between px-4 py-4 mix-blend-difference sm:px-8">
       <a href="#top" className="font-display text-xl tracking-wide text-foreground">
-        BOHEMIANS<span className="text-volt">*</span>
+        BOHEMIAN<span className="text-volt">*</span>CLOTHINGS
       </a>
       <nav className="flex items-center gap-4 font-mono text-[11px] tracking-[0.2em] text-foreground uppercase sm:gap-8">
         <a href="#looks" className="hidden hover:text-volt sm:block">
@@ -95,14 +95,14 @@ function Hero() {
       >
         <img
           src={heroStore}
-          alt="Two models in layered black streetwear inside the chrome-walled Bohemians store"
+          alt="Two models in layered black streetwear inside the chrome-walled Bohemian Clothings store"
           fetchPriority="high"
           width={1792}
           height={1008}
           className="absolute inset-0 size-full object-cover"
         />
         <video
-          src={heroLoop}
+          src={heroLoop.url}
           poster={heroStore}
           autoPlay
           muted
@@ -116,29 +116,27 @@ function Hero() {
       <div className="absolute inset-0 bg-linear-to-b from-background/40 via-transparent to-background" />
       <div className="scanlines absolute inset-0" aria-hidden="true" />
 
-      <div className="absolute inset-0 flex items-center justify-center">
-        <HeroTitle3D text="Bohemians" />
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <HeroTitle3D text="Bohemian" label="Bohemian Clothings" />
+        <p
+          className="text-chrome mt-[1vw] font-display text-[6.2vw] leading-none tracking-[0.62em] uppercase"
+          style={{ marginRight: "-0.62em" }}
+          aria-hidden="true"
+        >
+          Clothings
+        </p>
       </div>
 
       <div className="absolute top-24 left-4 font-mono text-[10px] tracking-[0.3em] text-chrome uppercase sm:left-8">
         <p>12.97°N 77.64°E</p>
         <p className="text-volt">Indiranagar / BLR</p>
       </div>
-      <p
-        className="absolute top-24 right-4 font-kr text-2xl text-chrome sm:right-8 sm:text-4xl"
-        style={{ writingMode: "vertical-rl" }}
-        lang="ko"
-        aria-hidden="true"
-      >
-        보헤미안
-      </p>
-
       <div
         className="absolute inset-x-0 bottom-0 px-4 pb-20 sm:px-8 sm:pb-10"
         style={{ transform: "translateY(calc(var(--p, 0) * -120px))" }}
       >
         <p className="font-mono text-[11px] tracking-[0.3em] text-foreground uppercase">
-          Grunge <span className="text-volt">×</span> Korean futurism <span className="text-volt">×</span> customs
+          Grunge <span className="text-volt">×</span> futurism <span className="text-volt">×</span> customs
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <a
@@ -238,9 +236,6 @@ function Lookbook() {
               <span className="absolute top-3 left-3 bg-volt px-2 py-0.5 font-mono text-[10px] font-bold tracking-widest text-accent-foreground">
                 LOOK {look.no}
               </span>
-              <span className="absolute top-3 right-3 font-kr text-xl text-chrome" lang="ko" aria-hidden="true">
-                {look.kr}
-              </span>
               <figcaption className="absolute inset-x-0 bottom-0 p-4">
                 <p className="font-display text-3xl leading-none uppercase sm:text-4xl">{look.name}</p>
                 <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
@@ -305,7 +300,7 @@ function Customs() {
           </Reveal>
           <Reveal delay={120}>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
-              Alongside the house rails, Bohemians carries custom collections built around Chrome
+              Alongside the house rails, Bohemian Clothings carries custom collections built around Chrome
               Hearts, Balenciaga and more — pieces you won&apos;t see twice on 100 Feet Road.
             </p>
           </Reveal>
@@ -383,11 +378,11 @@ function Footer() {
   return (
     <footer className="overflow-hidden border-t border-border px-4 pt-10 pb-24 sm:px-8">
       <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
-        <p>Bohemians — Indiranagar, BLR</p>
-        <p lang="ko">보헤미안 · 미래는 지금</p>
+        <p>Bohemian Clothings — Indiranagar, BLR</p>
+        <p>Grunge · Chrome · Customs</p>
       </div>
-      <p className="text-chrome mt-6 text-center font-display text-[24vw] leading-[0.8] uppercase" aria-hidden="true">
-        Bohemians
+      <p className="text-chrome mt-6 text-center font-display text-[27vw] leading-[0.8] uppercase" aria-hidden="true">
+        Bohemian
       </p>
     </footer>
   );
