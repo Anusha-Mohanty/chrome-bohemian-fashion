@@ -52,7 +52,7 @@ export function HeroTitle3D({ text, label }: { text: string; label: string }) {
                   {char}
                 </span>
               ))}
-              <span className="title-3d-face text-chrome">{char}</span>
+              <span className="title-3d-face chrome-text">{char}</span>
             </span>
           ))}
         </span>

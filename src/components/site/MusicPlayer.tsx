@@ -80,7 +80,7 @@ export function MusicPlayer() {
           onClick={toggle}
           aria-label={playing ? "Pause music" : "Play music"}
           className={cn(
-            "chrome-surface grid size-10 shrink-0 place-items-center rounded-full transition-transform hover:scale-105 active:scale-95",
+            "chrome-surface sheen-sweep grid size-10 shrink-0 place-items-center rounded-full transition-transform hover:scale-105 active:scale-95",
             playing && "shadow-(--glow-volt)",
           )}
         >

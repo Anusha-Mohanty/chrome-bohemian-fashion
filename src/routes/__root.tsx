@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { EyeLoader } from "../components/site/EyeLoader";
 import { MusicPlayer } from "../components/site/MusicPlayer";
 
 function NotFoundComponent() {
@@ -130,6 +131,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <EyeLoader />
       <Outlet />
       <MusicPlayer />
     </QueryClientProvider>

@@ -71,13 +71,13 @@ function Nav() {
         BOHEMIAN<span className="text-volt">*</span>CLOTHINGS
       </a>
       <nav className="flex items-center gap-4 font-mono text-[11px] tracking-[0.2em] text-foreground uppercase sm:gap-8">
-        <a href="#looks" className="hidden hover:text-volt sm:block">
+        <a href="#looks" className="chrome-hover hidden sm:block">
           Looks
         </a>
-        <a href="#customs" className="hidden hover:text-volt sm:block">
+        <a href="#customs" className="chrome-hover hidden sm:block">
           Customs
         </a>
-        <a href="#store" className="border border-foreground px-3 py-1.5 hover:border-volt hover:text-volt">
+        <a href="#store" className="chrome-hover border border-foreground px-3 py-1.5 transition-colors hover:border-chrome">
           Visit
         </a>
       </nav>
@@ -119,7 +119,7 @@ function Hero() {
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <HeroTitle3D text="Bohemian" label="Bohemian Clothings" />
         <p
-          className="text-chrome mt-[1vw] font-display text-[6.2vw] leading-none tracking-[0.62em] uppercase"
+          className="chrome-text chrome-glint mt-[1vw] font-display text-[6.2vw] leading-none tracking-[0.62em] uppercase"
           style={{ marginRight: "-0.62em" }}
           aria-hidden="true"
         >
@@ -141,7 +141,7 @@ function Hero() {
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <a
             href="#looks"
-            className="chrome-surface inline-flex items-center gap-2 px-5 py-3 font-mono text-xs font-bold tracking-[0.2em] uppercase transition-transform hover:-translate-y-0.5"
+            className="chrome-surface sheen-sweep inline-flex items-center gap-2 px-5 py-3 font-mono text-xs font-bold tracking-[0.2em] uppercase transition-transform hover:-translate-y-0.5"
           >
             See the looks <ArrowDown className="size-4" />
           </a>
@@ -149,7 +149,7 @@ function Hero() {
             href={DIRECTIONS_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 border border-foreground/40 px-5 py-3 font-mono text-xs font-bold tracking-[0.2em] text-foreground uppercase backdrop-blur-sm transition-colors hover:border-volt hover:text-volt"
+            className="inline-flex items-center gap-2 border border-foreground/40 px-5 py-3 font-mono text-xs font-bold tracking-[0.2em] text-foreground uppercase backdrop-blur-sm transition-all hover:border-chrome hover:shadow-(--glow-chrome) sheen-sweep"
           >
             <MapPin className="size-4" /> Find the store
           </a>
@@ -184,7 +184,7 @@ function Manifesto() {
   return (
     <section ref={ref} className="mx-auto max-w-6xl px-4 py-32 sm:px-8 sm:py-48">
       <p className="mb-8 font-mono text-[11px] tracking-[0.3em] text-volt uppercase">/ 001 — what this is</p>
-      <p className="text-chrome font-display text-4xl leading-[1.05] uppercase sm:text-6xl lg:text-7xl">
+      <p className="chrome-text font-display text-4xl leading-[1.05] uppercase sm:text-6xl lg:text-7xl">
         {MANIFESTO.map((word, i) => (
           <span
             key={i}
@@ -208,7 +208,7 @@ function Lookbook() {
     <section id="looks" ref={ref} className="relative h-[380vh]">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
         <div className="flex items-end justify-between px-4 pb-5 sm:px-8">
-          <h2 className="text-chrome font-display text-5xl leading-none uppercase sm:text-7xl">
+          <h2 className="chrome-text chrome-glint font-display text-5xl leading-none uppercase sm:text-7xl">
             Lookbook
           </h2>
           <p className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
@@ -223,7 +223,7 @@ function Lookbook() {
           {LOOKS.map((look, i) => (
             <figure
               key={look.no}
-              className="chrome-edge group relative h-[62svh] w-[74vw] shrink-0 overflow-hidden sm:w-[38vw] lg:w-[29vw]"
+              className="chrome-edge sheen-sweep group relative h-[62svh] transition-shadow duration-500 hover:shadow-(--glow-chrome) w-[74vw] shrink-0 overflow-hidden sm:w-[38vw] lg:w-[29vw]"
               style={{ transform: `translateY(${i % 2 === 0 ? "0" : "2.5rem"})` }}
             >
               <img
@@ -237,7 +237,7 @@ function Lookbook() {
                 LOOK {look.no}
               </span>
               <figcaption className="absolute inset-x-0 bottom-0 p-4">
-                <p className="text-chrome font-display text-3xl leading-none uppercase sm:text-4xl">{look.name}</p>
+                <p className="chrome-text font-display text-3xl leading-none uppercase sm:text-4xl">{look.name}</p>
                 <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
                   {look.note}
                 </p>
@@ -246,7 +246,7 @@ function Lookbook() {
           ))}
 
           <div className="flex h-[62svh] w-[74vw] shrink-0 flex-col justify-center gap-4 sm:w-[38vw] lg:w-[29vw]">
-            <p className="text-chrome font-display text-5xl leading-[0.9] uppercase sm:text-6xl">
+            <p className="chrome-text font-display text-5xl leading-[0.9] uppercase sm:text-6xl">
               The rest is on the rail.
             </p>
             <a
@@ -294,7 +294,7 @@ function Customs() {
         <div>
           <Reveal>
             <p className="mb-5 font-mono text-[11px] tracking-[0.3em] text-volt uppercase">/ 003 — one of one</p>
-            <h2 className="text-chrome font-display text-6xl leading-[0.98] uppercase sm:text-7xl md:text-6xl lg:text-8xl">
+            <h2 className="chrome-text chrome-glint font-display text-6xl leading-[0.98] uppercase sm:text-7xl md:text-6xl lg:text-8xl">
               Custom collections
             </h2>
           </Reveal>
@@ -308,7 +308,7 @@ function Customs() {
             <ul className="mt-8 divide-y divide-border border-y border-border font-display text-3xl uppercase sm:text-4xl">
               {["Chrome Hearts", "Balenciaga", "& more in store"].map((b, i) => (
                 <li key={b} className="group flex items-center justify-between py-4">
-                  <span className="transition-all group-hover:translate-x-2 group-hover:text-volt">{b}</span>
+                  <span className="chrome-hover inline-block group-hover:translate-x-2">{b}</span>
                   <span className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground">
                     C/{String(i + 1).padStart(2, "0")}
                   </span>
@@ -343,7 +343,7 @@ function Store() {
         <div className="absolute inset-0 bg-linear-to-t from-background/90 via-background/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-10">
           <p className="mb-3 font-mono text-[11px] tracking-[0.3em] text-volt uppercase">/ 004 — the chrome room</p>
-          <h2 className="text-chrome font-display text-6xl leading-[0.85] uppercase sm:text-9xl">
+          <h2 className="chrome-text chrome-glint font-display text-6xl leading-[0.85] uppercase sm:text-9xl">
             Pull up.
           </h2>
         </div>
@@ -364,7 +364,7 @@ function Store() {
             href={DIRECTIONS_URL}
             target="_blank"
             rel="noreferrer"
-            className="chrome-surface animate-sheen inline-flex items-center gap-3 px-8 py-5 font-display text-2xl tracking-wide uppercase transition-transform hover:-translate-y-1 sm:text-3xl"
+            className="chrome-surface animate-sheen sheen-sweep inline-flex items-center gap-3 px-8 py-5 font-display text-2xl tracking-wide uppercase transition-transform hover:-translate-y-1 sm:text-3xl"
           >
             Get directions <ArrowUpRight className="size-6" />
           </a>
@@ -381,7 +381,7 @@ function Footer() {
         <p>Bohemian Clothings — Indiranagar, BLR</p>
         <p>Grunge · Chrome · Customs</p>
       </div>
-      <p className="text-chrome mt-6 text-center font-display text-[27vw] leading-[0.8] uppercase" aria-hidden="true">
+      <p className="chrome-text chrome-glint mt-6 text-center font-display text-[27vw] leading-[0.8] uppercase" aria-hidden="true">
         Bohemian
       </p>
     </footer>
